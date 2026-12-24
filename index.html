@@ -12,6 +12,11 @@ select{position:fixed;left:18px;top:105px;background:#153a37ef;color:white;borde
 @media(max-width:700px),(max-height:510px){.air .tag{font-size:10px;padding:1px 2px}.tag:nth-last-child(9),.tag:nth-last-child(5),.tag:nth-last-child(2){writing-mode:vertical-rl}}
 #routeHint{position:fixed;z-index:3;top:154px;left:18px;padding:8px 12px;background:#123932eb;color:#ffe4a0;border-radius:10px;pointer-events:none;font-size:13px}
 @media(max-height:520px){#routeHint{top:9px;left:50%;transform:translateX(-50%);white-space:nowrap}}
+#gamePanel{position:fixed;z-index:5;right:18px;top:82px;width:min(230px,calc(100vw - 36px));padding:12px 14px;background:#102e2de8;border:1px solid #ffffff30;border-radius:14px;box-shadow:0 6px 24px #13242135;backdrop-filter:blur(12px);color:#fff;font-size:13px}
+#gamePanel strong{display:block;color:#ffe1a0;font-size:14px}
+#gameStatus{margin:5px 0 8px;color:#e5f3e8;line-height:1.35}
+#gameStart{background:#ff526b;color:#35111a;font-weight:700}
+@media(max-width:650px){#gamePanel{top:auto;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:178px;padding:9px 10px;font-size:12px}#gamePanel strong{font-size:13px}#gameStatus{margin:3px 0 5px}}
 
 #touchTip,#touchTip b,.air #touchTip span{display:none}
 .air #touchTip b{display:inline;font-weight:inherit}
@@ -61,5 +66,10 @@ header,.air:before,#touchTip{pointer-events:none}
 <select aria-label="校內與沿街視角"><option disabled selected>校內與沿街視角</option></select><footer><button id="mode">鳥瞰</button><button>校門</button><button>操場</button><button>信義樓</button><button>仁愛樓</button><div id="hint">WASD 或方向鍵移動　·　拖曳環顧　·　Shift 快走　·　M 切換鳥瞰</div></footer>
 <div id="pad" aria-label="移動搖桿"><span></span></div>
 <button id="resetView" hidden>重設縮放</button>
+<section id="gamePanel" aria-label="鬼抓人雛型">
+ <strong>鬼抓人・雛型</strong>
+ <div id="gameStatus" aria-live="polite">先按開始。你是逃跑者，紅色球是追捕者。</div>
+ <button id="gameStart">開始一局</button>
+</section>
 
 <script src="campus.js"></script></html>

@@ -36,6 +36,7 @@ import {buildViews} from './controls/viewpoints.js'
 import {buildPassages} from './routes/passages.js'
 import {buildViewList} from './controls/tour-views.js'
 import {buildFinalize} from './core/finalize.js'
+import {createHideAndSeek} from './game/hide-and-seek.js'
 
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.06,600),r=new T.WebGLRenderer({antialias:true})
 document.body.append(r.domElement)
@@ -107,6 +108,12 @@ const input=controls(r.domElement,()=>({active:topView,tilted}),(dx,dy)=>{
 })
 const nav=input.view
 const walker=navigation({shutter,westShift,hitsHall,wings,lowGallery,walls,elevation})
+const gameStatus=document.querySelector('#gameStatus'),gameStart=document.querySelector('#gameStart')
+const game=createHideAndSeek({T,scene,resolve:(...args)=>walker.resolve(...args),height:(...args)=>walker.height(...args),onState:({phase,message,seconds})=>{
+ gameStatus.textContent=phase==='running'?`${message}　${seconds} 秒`:message
+ gameStart.textContent=phase==='running'?'重新開始':'開始一局'
+}})
+gameStart.onclick=()=>game.start({deck,active,x,z})
 function free(u,v){return walker.resolve(deck,active,x,z,u,v)!==null}
 function move(u,v){
  const next=walker.resolve(deck,active,x,z,u,v)
@@ -124,7 +131,7 @@ function frame(now){
  const dx=speed*(s*Math.cos(yaw)-f*Math.sin(yaw)),dz=speed*(-f*Math.cos(yaw)-s*Math.sin(yaw))
  shutter.update(deck,x,z,topView||lookout)
  const state=[shutter.closed,deck,active,x,z,yaw,pitch,lookout,topView,tilted,nav.x,nav.z,nav.zoom,cam.zoom,innerWidth,innerHeight].join(',')
- if((topView||(!f&&!s))&&state===previousFrame){requestAnimationFrame(frame);return}
+ if((topView||(!f&&!s))&&state===previousFrame&&!game.running()){requestAnimationFrame(frame);return}
  previousFrame=state
  if(!topView){const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.075))
  for(let i=0;i<steps;i++){move(x+dx/steps,z);move(x,z+dz/steps)}
@@ -147,6 +154,7 @@ function frame(now){
    tag.style.top=(1-q.y)*50+'%'
   }
  }
+ game.update(dt,{deck,active,x,z})
  map.setTransform(.9,0,0,.9,104,80);map.clearRect(-116,-90,232,180)
  map.fillStyle='#93b89d';for(const [,l,t,b,e] of roofs)map.fillRect(X(l),Z(t),(b-l)*scale,(e-t)*scale)
  for(const [l,t,b,e] of covers)map.fillRect(X(l),Z(t),(b-l)*scale,(e-t)*scale)
