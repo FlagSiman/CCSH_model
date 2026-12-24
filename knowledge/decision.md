@@ -7,6 +7,13 @@
 - **狀態：已解決**。已建立 `neildirac/CCSH_model` fork，設為 `origin`；原 repo `timcsy/CCSH_model` 設為 `upstream`。本地文件變更已推送至 fork 的 `main`，並抓取遠端確認內容一致。
 - **結果：**直接 `git push` 因本機缺少 GitHub 憑證無法完成；改用已連線的 GitHub 寫入功能推送。後續可用 `origin`/`upstream` 清楚區分個人 fork 和來源 repo。
 
+## 新指定的目標 repo
+
+- **狀態：本地已切換，推送待權限**。`origin` 現在是 `FlagSiman/CCSH_model`，`upstream` 是 `timcsy/CCSH_model`。目標 `main` 的 `e2bf1d0` 是本地目前提交的祖先；本地含上游後續 223 個 commit 和本輪 4 個文件 commit，因此保留本地新歷史，不重設到較舊的目標分支。
+- **阻塞原因：**GitHub 寫入整合對 `FlagSiman/CCSH_model` 回覆 403「Resource not accessible by integration」，本機 Git 也沒有可互動使用的憑證。
+- **推薦：**確認已連線的 GitHub 帳號對 `FlagSiman/CCSH_model` 有寫入權限，或提供可推送的 repo/帳號連線。權限恢復後，將目前 `main` 快進推送至目標 repo。
+- **後續：**在權限可用前，保留本地提交和新 remote 設定，繼續處理不需要遠端寫入的工作。
+
 ## W01、W02 影像
 
 - **狀態：待素材**。`references/inbox/` 只有 `.gitkeep`，repo 中沒有對應原片或畫格。
