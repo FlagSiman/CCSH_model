@@ -13,7 +13,7 @@
 - [x] 將個人 fork 設為 `origin`、原始 repo 設為 `upstream`，抓取 `upstream/main` 並確認沒有待同步的預設分支提交。
 - [x] 依新指定切換 `origin` 到 `FlagSiman/CCSH_model`，確認目標分支是本地歷史祖先並保留較新的本地提交。
 - [x] 合併上游 `codex/west-landing-370` 的西棟模型、路線與校正紀錄；從合併後的來源重建 `campus.js`。
-- [ ] 將合併後的 `main` 推送到 `FlagSiman/CCSH_model`。
+- [x] 將合併後的 `main` 推送到 `FlagSiman/CCSH_model`（`a14545c`）。
 - [ ] 取得並核對 W01、W02 影像，校正二樓白磚梯的短階、入口矮牆、木扶手露出時機，以及小桌與梯口距離。依據：[待拍攝清單](../docs/待拍攝清單.md)、[全片結構對照](../docs/全片結構對照.md)第 139 批以後的西棟記錄。
 
 ## 遊戲原型後續

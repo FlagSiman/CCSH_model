@@ -9,8 +9,7 @@
 
 ## 新指定的目標 repo
 
-- **狀態：本輪同步中**。`origin` 是 `FlagSiman/CCSH_model`，`upstream` 是 `timcsy/CCSH_model`。開始整合前 `origin/main` 與本地 `main` 同在 `0b836a4`；`upstream/main` 落後 8 個提交，沒有需要帶入的預設分支提交。
-- 本輪依使用者指定合併 `upstream/codex/west-landing-370`。合併完成後需把 `main` 推送至 `origin`，再將狀態改為已解決並記錄推送提交。
+- **狀態：已同步**。`origin` 是 `FlagSiman/CCSH_model`，`upstream` 是 `timcsy/CCSH_model`。`upstream/main` 沒有本地缺少的預設分支提交。依使用者指定合併 `upstream/codex/west-landing-370` 後，已將 `main` 推送到 `origin`；遠端分支目前包含合併提交 `a14545c`。
 
 ## 鬼抓人雛型
 
@@ -29,4 +28,4 @@
 - **狀態：已依使用者指定合併**。`upstream/codex/west-landing-370` 相對本地 `main` 有 30 個分支提交，涵蓋西棟模型、路線、測試和校正文件；GitHub 搜尋沒有找到這個分支的 pull request。
 - 該分支的說明指出照片、影片和比對圖留在本機，現有 checkout 沒有這些素材。這次只表示程式碼與文件已合併；視覺尺寸、現場路線和素材比對仍未由本次工作重新核實。
 - `campus.js` 是 `src/` 的建置產物，合併時由合併後來源重建，沒有手工處理壓縮檔衝突。
-- **後續：**先完成向 `FlagSiman/CCSH_model` 推送；取得素材後再核對西棟幾何。W01、W02 仍按待拍攝清單等待素材。
+- **後續：**取得素材後再核對西棟幾何。W01、W02 仍按待拍攝清單等待素材。
