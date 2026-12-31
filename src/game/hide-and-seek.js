@@ -50,6 +50,17 @@ export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>
   return westRouteGoal()
  }
 
+ function northTarget(player){
+  if(ghostActive!==null||player.active!==null||ghostDeck===player.deck)return null
+  const connected=(ghostDeck===1&&player.deck===2)||(ghostDeck===2&&player.deck===1)||
+   (ghostDeck===2&&player.deck===3)||(ghostDeck===3&&player.deck===2)
+  if(!connected)return null
+  const northCost=Math.hypot(gx-6.67,gz+41.2)+Math.hypot(player.x-6.67,player.z+41.2)
+  const coreCost=Math.hypot(gx-coreX,gz-coreZ)+Math.hypot(player.x-coreX,player.z-coreZ)
+  if(northCost+4>=coreCost)return null
+  return {x:6.67,z:player.deck>ghostDeck?-41.15:-41.25}
+ }
+
  function target(player){
   if(westRoute&&player.deck===westRoute.targetDeck&&player.active===null){
    const routeGoal=westRouteGoal()
@@ -59,6 +70,8 @@ export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>
   if(!canRoute(player))return null
   const west=westTarget(player)
   if(west)return west
+  const north=northTarget(player)
+  if(north)return north
   if(ghostActive!==null){
    const side=player.deck>ghostDeck?-1:player.deck<ghostDeck?1:ghostActive===ghostDeck?1:-1
    const x=coreX+side*stairSide
