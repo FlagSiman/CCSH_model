@@ -110,7 +110,7 @@ export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>
  }
 
  function start(player){
-  phase='running';seconds=90;ghostCoreStair=false
+  phase='running';seconds=90;ghostCoreStair=false;westRoute=null
   const offsets=[[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[-.707,.707],[.707,-.707],[-.707,-.707]]
   let placed=false
   for(const [dx,dz] of offsets){
