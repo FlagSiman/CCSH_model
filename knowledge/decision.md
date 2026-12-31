@@ -9,10 +9,8 @@
 
 ## 新指定的目標 repo
 
-- **狀態：本地已切換，推送待權限**。`origin` 現在是 `FlagSiman/CCSH_model`，`upstream` 是 `timcsy/CCSH_model`。目標 `main` 的 `e2bf1d0` 是本地目前提交的祖先；本地包含上游預設分支後續提交和本輪文件修改，因此保留本地新歷史，不重設到較舊的目標分支。
-- **阻塞原因：**GitHub 寫入整合對 `FlagSiman/CCSH_model` 回覆 403「Resource not accessible by integration」，本機 Git 也沒有可互動使用的憑證。
-- **推薦：**確認已連線的 GitHub 帳號對 `FlagSiman/CCSH_model` 有寫入權限，或提供可推送的 repo/帳號連線。權限恢復後，將目前 `main` 快進推送至目標 repo。
-- **後續：**在權限可用前，保留本地提交和新 remote 設定，繼續處理不需要遠端寫入的工作。
+- **狀態：本輪同步中**。`origin` 是 `FlagSiman/CCSH_model`，`upstream` 是 `timcsy/CCSH_model`。開始整合前 `origin/main` 與本地 `main` 同在 `0b836a4`；`upstream/main` 落後 8 個提交，沒有需要帶入的預設分支提交。
+- 本輪依使用者指定合併 `upstream/codex/west-landing-370`。合併完成後需把 `main` 推送至 `origin`，再將狀態改為已解決並記錄推送提交。
 
 ## 鬼抓人雛型
 
@@ -28,7 +26,7 @@
 
 ## 遠端非預設分支
 
-- **狀態：已檢視，暫不合併**。`upstream/codex/west-landing-370` 比 `main` 多 30 個 commit，包含多處西棟模型、路線、測試和校正文件修改；GitHub 搜尋沒有找到這個分支的 pull request。該分支文件說明照片、影片和比對圖留在本機，現有 checkout 也沒有這些素材。
-- 原始 repo 的 `upstream/main` 已抓取；相較 fork `main` 沒有額外 commit。當時的 `neildirac/CCSH_model` fork 比來源 `main` 多兩個文件提交；這是切換目標前的狀態。
-- **推薦：**先保留為獨立工作線，不直接合併到 `main`。大量場景幾何及路線改動需要同素材核對，且非預設分支沒有 PR 說明或審查紀錄。
-- **後續：**目前按 `main` 路線繼續；取得對應素材或有正式合併依據後，再比較該分支的改動。
+- **狀態：已依使用者指定合併**。`upstream/codex/west-landing-370` 相對本地 `main` 有 30 個分支提交，涵蓋西棟模型、路線、測試和校正文件；GitHub 搜尋沒有找到這個分支的 pull request。
+- 該分支的說明指出照片、影片和比對圖留在本機，現有 checkout 沒有這些素材。這次只表示程式碼與文件已合併；視覺尺寸、現場路線和素材比對仍未由本次工作重新核實。
+- `campus.js` 是 `src/` 的建置產物，合併時由合併後來源重建，沒有手工處理壓縮檔衝突。
+- **後續：**先完成向 `FlagSiman/CCSH_model` 推送；取得素材後再核對西棟幾何。W01、W02 仍按待拍攝清單等待素材。

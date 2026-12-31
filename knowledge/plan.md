@@ -8,11 +8,12 @@
 - [x] 讓遊戲計時在玩家靜止及切換鳥瞰時持續更新。
 - [x] 建立規劃與經驗回流文件，整理目前 repo 已記錄的未完成工作。
 - [x] 將路線圖、經驗和外部阻塞決策加入 README 導覽，讓後續工作容易找到依據。
-- [x] 檢視 `main` 以外的遠端分支及 PR 狀態，記錄暫不合併的建議。
+- [x] 檢視 `main` 以外的遠端分支及 PR 狀態；依使用者決定合併 `upstream/codex/west-landing-370`。
 - [x] 讓 README 的進度日期和摘要反映目前 `main` 最新提交。
 - [x] 將個人 fork 設為 `origin`、原始 repo 設為 `upstream`，抓取 `upstream/main` 並確認沒有待同步的預設分支提交。
 - [x] 依新指定切換 `origin` 到 `FlagSiman/CCSH_model`，確認目標分支是本地歷史祖先並保留較新的本地提交。
-- [ ] 在目標 repo 寫入權限恢復後，將目前 `main` 推送到 `FlagSiman/CCSH_model`。
+- [x] 合併上游 `codex/west-landing-370` 的西棟模型、路線與校正紀錄；從合併後的來源重建 `campus.js`。
+- [ ] 將合併後的 `main` 推送到 `FlagSiman/CCSH_model`。
 - [ ] 取得並核對 W01、W02 影像，校正二樓白磚梯的短階、入口矮牆、木扶手露出時機，以及小桌與梯口距離。依據：[待拍攝清單](../docs/待拍攝清單.md)、[全片結構對照](../docs/全片結構對照.md)第 139 批以後的西棟記錄。
 
 ## 遊戲原型後續
