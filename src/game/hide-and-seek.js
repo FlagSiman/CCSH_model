@@ -1,13 +1,13 @@
 import {coreX,coreZ,levels} from '../routes/stairway.js'
 
-export function createHideAndSeek({T,scene,resolve,height,onState=()=>{}}){
+export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>{}}){
  const marker=new T.Mesh(
   new T.SphereGeometry(.48,18,14),
   new T.MeshBasicMaterial({color:0xff526b,transparent:true,opacity:.92})
  )
  marker.visible=false
  scene.add(marker)
- let phase='ready',seconds=90,ghostDeck=0,ghostActive=null,gx=0,gz=0,lastReport='',ghostCoreStair=false
+ let phase='ready',seconds=90,ghostDeck=0,ghostActive=null,gx=0,gz=0,lastReport='',ghostCoreStair=false,westRoute=null
  const stairSide=1.65,stairEntrySide=2.5
  const onCoreStair=(x,z)=>Math.abs(x-coreX)<4.2&&z<coreZ+.7&&z>coreZ-5.2
  const supportedDeck=deck=>deck===4||levels.includes(deck)
@@ -24,9 +24,41 @@ export function createHideAndSeek({T,scene,resolve,height,onState=()=>{}}){
   return true
  }
 
+ function westRouteGoal(){
+  if(!westRoute)return null
+  while(westRoute.index<westRoute.points.length&&
+    Math.hypot(gx-westRoute.points[westRoute.index].x,gz-westRoute.points[westRoute.index].z)<.35)westRoute.index++
+  if(westRoute.index>=westRoute.points.length){westRoute=null;return null}
+  return westRoute.points[westRoute.index]
+ }
+
+ function westTarget(player){
+  if(ghostActive!==null||player.active!==null||ghostDeck===player.deck||
+    gx>=westShift-40||player.x>=westShift-40){westRoute=null;return null}
+  if((ghostDeck===0&&player.deck===1)||(ghostDeck===1&&player.deck===0)){
+   return {x:-58.15,z:player.deck>ghostDeck?41.28:41.36}
+  }
+  if(!((ghostDeck===1&&player.deck===2)||(ghostDeck===2&&player.deck===1))){westRoute=null;return null}
+  if(!westRoute||westRoute.targetDeck!==player.deck){
+   const stairs=[{lower:30,upper:28,center:29},{lower:44.52,upper:42.52,center:43.52}]
+   stairs.sort((a,b)=>Math.abs(gz-a.center)+Math.abs(player.z-a.center)-Math.abs(gz-b.center)-Math.abs(player.z-b.center))
+   const {lower,upper}=stairs[0]
+   const forward=[[-56,33.26],[-58,33.26],[-58,lower],[-63,lower],[-63,upper],[-58,upper],[-58,33.26],[-56,33.26]]
+   const points=(player.deck>ghostDeck?forward:[...forward].reverse()).map(([x,z])=>({x:westShift+x,z}))
+   westRoute={targetDeck:player.deck,points,index:0}
+  }
+  return westRouteGoal()
+ }
+
  function target(player){
+  if(westRoute&&player.deck===westRoute.targetDeck&&player.active===null){
+   const routeGoal=westRouteGoal()
+   if(routeGoal)return routeGoal
+  }else westRoute=null
   if(sameState(player))return {x:player.x,z:player.z}
   if(!canRoute(player))return null
+  const west=westTarget(player)
+  if(west)return west
   if(ghostActive!==null){
    const side=player.deck>ghostDeck?-1:player.deck<ghostDeck?1:ghostActive===ghostDeck?1:-1
    const x=coreX+side*stairSide

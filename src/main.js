@@ -109,7 +109,7 @@ const input=controls(r.domElement,()=>({active:topView,tilted}),(dx,dy)=>{
 const nav=input.view
 const walker=navigation({shutter,westShift,hitsHall,wings,lowGallery,walls,elevation})
 const gameStatus=document.querySelector('#gameStatus'),gameStart=document.querySelector('#gameStart')
-const game=createHideAndSeek({T,scene,resolve:(...args)=>walker.resolve(...args),height:(...args)=>walker.height(...args),onState:({phase,message,seconds})=>{
+const game=createHideAndSeek({T,scene,westShift,resolve:(...args)=>walker.resolve(...args),height:(...args)=>walker.height(...args),onState:({phase,message,seconds})=>{
  gameStatus.textContent=phase==='running'?`${message}　${seconds} 秒`:message
  gameStart.textContent=phase==='running'?'重新開始':'開始一局'
 }})
