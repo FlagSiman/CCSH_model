@@ -10,6 +10,7 @@ export function createHideAndSeek({T,scene,resolve,height,onState=()=>{}}){
  let phase='ready',seconds=90,ghostDeck=0,ghostActive=null,gx=0,gz=0,lastReport='',ghostCoreStair=false
  const stairSide=1.65,stairEntrySide=2.5
  const onCoreStair=(x,z)=>Math.abs(x-coreX)<4.2&&z<coreZ+.7&&z>coreZ-5.2
+ const supportedDeck=deck=>deck===4||levels.includes(deck)
 
  function sameState(player){
   return ghostDeck===player.deck&&ghostActive===player.active
@@ -17,7 +18,7 @@ export function createHideAndSeek({T,scene,resolve,height,onState=()=>{}}){
 
  function canRoute(player){
   if(sameState(player))return true
-  if(!levels.includes(ghostDeck)||!levels.includes(player.deck))return false
+  if(!supportedDeck(ghostDeck)||!supportedDeck(player.deck))return false
   if(ghostActive!==null&&!ghostCoreStair)return false
   if(player.active!==null&&!onCoreStair(player.x,player.z))return false
   return true
@@ -50,7 +51,7 @@ export function createHideAndSeek({T,scene,resolve,height,onState=()=>{}}){
    phase==='caught'?'被抓到了，按「重新開始」再玩一次。':
    phase==='escaped'?'時間到，成功躲過追捕。按「重新開始」再玩一次。':
    same?'逃跑！紅色球正在追你。':
-   reachable?'紅球正沿主樓梯接近。':'這層或樓梯尚未接入追捕路線。'
+   reachable?'紅球正沿樓梯接近。':'這層或樓梯尚未接入追捕路線。'
   const key=[phase,whole,message].join('|')
   if(key!==lastReport){lastReport=key;onState({phase,seconds:whole,message})}
  }
