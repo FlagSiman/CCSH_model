@@ -50,15 +50,23 @@ export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>
   return westRouteGoal()
  }
 
- function northTarget(player){
+ const openStairs=[
+  {x:6.67,z:-41.2,decks:[[1,2],[2,3]]},
+  {x:40.2,z:32.28,decks:[[0,1],[1,2],[2,3],[3,4]]}
+ ]
+
+ function openStairTarget(player){
   if(ghostActive!==null||player.active!==null||ghostDeck===player.deck)return null
-  const connected=(ghostDeck===1&&player.deck===2)||(ghostDeck===2&&player.deck===1)||
-   (ghostDeck===2&&player.deck===3)||(ghostDeck===3&&player.deck===2)
-  if(!connected)return null
-  const northCost=Math.hypot(gx-6.67,gz+41.2)+Math.hypot(player.x-6.67,player.z+41.2)
   const coreCost=Math.hypot(gx-coreX,gz-coreZ)+Math.hypot(player.x-coreX,player.z-coreZ)
-  if(northCost+4>=coreCost)return null
-  return {x:6.67,z:player.deck>ghostDeck?-41.15:-41.25}
+  let best=null,bestCost=Infinity
+  for(const stair of openStairs){
+   if(!stair.decks.some(([a,b])=>(ghostDeck===a&&player.deck===b)||(ghostDeck===b&&player.deck===a)))continue
+   const cost=Math.hypot(gx-stair.x,gz-stair.z)+Math.hypot(player.x-stair.x,player.z-stair.z)
+   if(cost+4>=coreCost||cost>=bestCost)continue
+   bestCost=cost
+   best={x:stair.x,z:player.deck>ghostDeck?stair.z+.05:stair.z-.05}
+  }
+  return best
  }
 
  function target(player){
@@ -70,8 +78,8 @@ export function createHideAndSeek({T,scene,westShift,resolve,height,onState=()=>
   if(!canRoute(player))return null
   const west=westTarget(player)
   if(west)return west
-  const north=northTarget(player)
-  if(north)return north
+  const openStair=openStairTarget(player)
+  if(openStair)return openStair
   if(ghostActive!==null){
    const side=player.deck>ghostDeck?-1:player.deck<ghostDeck?1:ghostActive===ghostDeck?1:-1
    const x=coreX+side*stairSide
